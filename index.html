@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santhosh | Video Editor Portfolio</title>
+    <style>
+        /* Base Themes & Colors */
+        :root {
+            --primary-yellow: #FFDE4D;
+            --light-yellow: #FFFBEB;
+            --white: #FFFFFF;
+            --dark-bg: #1A1A1A;
+            --text-dark: #2C3E50;
+            --text-light: #555555;
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, .main-container {
+            background-color: #ffd700;
+            color:#2d2d2d;
+            transition: background-color 0.3s ease;
+            scroll-behavior: smooth;
+        }
+
+        /* Zoom Effect Utility */
+        .zoom-text {
+            display: inline-block;
+            transition: transform var(--transition-speed) ease;
+        }
+        .zoom-text:hover, .zoom-text:active {
+            transform: scale(1.08);
+            color: #000;
+        }
+
+        /* Hero / Profile Section */
+        header {
+            background: linear-gradient(135deg, var(--primary-yellow) 60%, var(--white) 40%);
+            padding: 5rem 2rem;
+            text-align: center;
+            border-bottom: 5px solid var(--text-dark);
+        }
+
+        .profile-container {
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+           justify-content: center;
+           width: 100%;
+           min-height: 100vh;
+           box-sizing: border-box;
+        }
+
+        .intro-pic {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            width: 1200px;
+            height:800px;
+        }
+
+        .Santhosh-head{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .intro-pic:hover .Santhosh-head{
+            transform: scale(1.15);
+        }
+
+        .intro-text-headings h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+        }
+
+        .title-name-txt {
+            font-size: 1.5rem;
+            font-weight: 600;
+            background-color: var(--white);
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border: 2px solid var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .about-text-name-text {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Grid & Layout Sections */
+        .container {
+            background-color: #ffffe0;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        h1, h2, .showcase-heading{
+            color: #1a1a1a;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            border-left: 8px solid var(--primary-yellow);
+            padding-left: 1rem;
+        }
+        p, .about-text-name-text{
+            color: #4a4a4a;
+        }
+
+        /* Expertise & Software */
+        .skills-wrapper {
+          
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .skills-wrapper { grid-template-columns: 1fr; }
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+        }
+
+        .card {
+            background-color: #f0e68c;
+            border: 3px solid var(--text-dark);
+            padding: 2rem;
+            box-shadow: 6px 6px 0px var(--text-dark);
+        }
+
+        .skills-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .skills-list li, .software-list li {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.5rem;
+            border-bottom: 2px solid var(#f0e68c);
+        }
+
+        .software-list {
+            list-style: none;
+        }
+
+        .software-list li {
+            background-color: #f0e68c;
+            margin-bottom: 0.8rem;
+            padding: 0.7rem 1rem;
+            border: 2px solid var(--text-dark);
+            border-radius: 4px;
+        }
+
+        /* Portfolio Media Gallery Sections */
+        .content-section {
+            margin-bottom: 3.5rem;
+        }
+
+        .content-title {
+            font-size: 1.8rem;
+            background-color: var(--primary-yellow);
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            border: 3px solid var(--text-dark);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            width: 100%;
+        }
+
+        /* Layout structure matching your sketch counts */
+
+        .media-card {
+            background: var(--white);
+            border: 3px solid var(--text-dark);
+            overflow: hidden;
+            box-shadow: 4px 4px 0px var(--text-dark);
+            transition: transform 0.2s ease;
+            position: relative;
+            aspect-ratio: 16/9;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+      
+        /* Specific Portrait Aspect Ratio for Reels as sketched */
+        .reel-grid .media-card {
+           width: 100%;
+           max-width: 320px;
+           aspect-ratio: 9 / 16;
+           background-color: #000000;
+           overflow: hidden;
+           border-radius: 8px;
+        }
+
+       .video-player{
+            width: 100%;
+            height: 100%;
+           object-fit: cover;
+            
+        }
+
+        .media-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0px var(--text-dark);
+        }
+
+        .media-card iframe, .media-card img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            border: none;
+        }
+
+        .media-card {
+            height: auto;
+            background: transparent;
+            overflow: visible;
+
+        }
+
+       
+        /* Footer / Contact */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+        }
+
+        footer h3 {
+            font-size: 2.5rem;
+            color: var(--primary-yellow);
+            margin-bottom: 1rem;
+        }
+
+        footer p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            color: #ccc;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            background-color: rgba(255,255,255,0.1);
+            padding: 1.5rem;
+            border-radius: 8px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .contact-item {
+            font-size: 1.1rem;
+        }
+
+        .contact-item strong {
+            color: var(--primary-yellow);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="profile-container">
+            <div class="intro-pic">
+                <img src="img2.png" alt="Santhosh Profile Picture" class="Santhosh-head" class="Zoom">
+            </div>
+            
+            <div class ="intro-text-headings">
+                <h1 class="zoom-text">SANTHOSH</h1>
+                <p><span class="zoom-text" class="title-name-txt">Video Editor</span></p>
+                <div class="zoom-text" class="about-text-name-txt">
+                Welcome to my portfolio! I specialize in crafting engaging narratives through visual media, combining expert pacing with high-impact visuals.
+                </div>
+            </div>
+        </div>         
+           
+    </header>   
+
+     <div class="media-card">
+                    <img src="des2.png" alt="Graphic Design 2">
+                </div>
+
+    <div class="container">
+        
+        <div class="skills-wrapper">
+            <div class="card">
+                <h2 class="zoom-text">Expertise</h2>
+                <ul class="skills-list">
+                    <li class="zoom-text">Skilled in Video Editing</li>
+                    <li class="zoom-text">Photography</li>
+                    <li class="zoom-text">Social Media Handling</li>
+                    <li class="zoom-text">Brand Focused Content Creation</li>
+                    <li class="zoom-text">Visual Storytelling & Pacing</li>
+                    <li class="zoom-text">Sound Design & Mixing Effects</li>
+                    <li class="zoom-text">Color Correction & Grading</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2 class="zoom-text">Software</h2>
+                <ul class="software-list">
+                    <li class="zoom-text">Canva</li>
+                    <br>
+                    <li class="zoom-text">CapCut</li>
+                    <br>
+                    <li class="zoom-text">Davency</li>
+                    <li class="zoom-text">Adobe Photoshop</li>
+                </ul>
+
+               
+            </div>
+        </div>
+
+        <h2 class="zoom-text">My Content Showcase</h2>
+
+        <div class="content-section">
+            <div class="content-title zoom-text">1. Presentation Videos</div>
+            <div class="media-grid grid-3-columns">
+                <div class="media-card">
+                    <video src="pr1.MP4" muted loop class="video-player" controls preload="metadata" class="Video-player"></video>
+                </div>
+                <div class="media-card">
+                    <video src="pr2.MP4" muted loop class="video-player" controls preload="metadata" class="Video-player"></video>
+                </div>
+                <div class="media-card">
+                    <video src="pr3.MP4" muted loop class="video-player" controls preload="metadata" class="Video-player"></video>
+                </div>
+                <div class="media-card">
+                    <video src="pr4.MP4" muted loop class="video-player" controls preload="metadata" class="Video-player"></video>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="content-title zoom-text">2. Motion Graphics Video</div>
+            <div class="media-grid grid-2-columns">
+                <div class="media-card">
+                    <video src="grp1.mp4" muted loop class="video-player" controls preload="metadata" class="Video-player"></video>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="content-title zoom-text">3. Social Media Reels</div>
+            <div class="media-grid grid-3-columns reel-grid">
+                <div class="media-card">
+                    <video class="video-player" src="reel1.MP4" muted loop controls preload="metadata"></video>
+                </div>
+                <div class="media-card">
+                     <video class="video-player" src="reel2.MP4" muted loop controls preload="metadata"></video>
+                </div>
+               
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div class="content-title zoom-text">4. Social Media Handling</div>
+            <div class="media-grid grid-3-columns">
+                <div class="media-card">
+                    <img src="des1.jpeg" alt="Graphic Design 1">
+                </div>
+               
+                
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="title-name-txt">
+        <h3 class="zoom-text">THANK YOU</h3>
+        </div>
+        <div>
+          <p class="zoom-text">Thank you for viewing my work. I look forward to creating more impactful visuals and new creative opportunities.</p>           
+        </div>     
+        
+        <div class="contact-info">
+            <div class="contact-item zoom-text">
+                <strong>Name:</strong> SANTHOSH [Video Editor]
+            </div>
+            <div class="contact-item zoom-text">
+                <strong>Contact:</strong> +918778852054
+            </div>
+            <div class="contact-item zoom-text">
+                <strong>Email:</strong> rsedite64@gamil.com
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple touch optimization script for mobile devices to handle the zoom effect smoothly
+        document.querySelectorAll('.zoom-text').forEach(element => {
+            element.addEventListener('touchstart', () => {
+                element.style.transform = 'scale(1.08)';
+                element.style.color = '#000';
+            });
+            element.addEventListener('touchend', () => {
+                setTimeout(() => {
+                    element.style.transform = 'scale(1)';
+                    element.style.color = '';
+                }, 400);
+            });
+        });
+    </script>
+</body>
+</html>
